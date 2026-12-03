@@ -33,13 +33,13 @@ host_env = "BGC_FTP_HOST"
 user_env = "BGC_FTP_USER"
 password_env = "BGC_FTP_PASSW"
 # Zielverzeichnis auf dem Server (fehlende Verzeichnisse werden angelegt)
-remote_dir = "/html/go-probleme"
+remote_dir = "/httpdocs/go-probleme"
 # "explicit_tls" (FTPS, AUTH TLS) oder "plain" (unverschlüsselt, nicht empfohlen)
-security = "plain"
+security = "explicit_tls"
 # Solange die Webseite kein gültiges Zertifikat hat: true.
 # SOBALD DAS ZERTIFIKAT AKTIV IST: auf false setzen bzw. Zeile entfernen,
 # sonst ist die Verbindung nicht gegen Man-in-the-Middle geschützt!
-accept_invalid_certs = true
+accept_invalid_certs = false
 # Wiederholung bei vorübergehenden Fehlern (Verbindungsabbruch, Timeout, 4xx-Antworten).
 # Falsche Zugangsdaten, fehlendes FTPS usw. führen sofort zum Abbruch.
 # Wartezeit zwischen den Versuchen in Minuten
