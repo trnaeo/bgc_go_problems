@@ -76,7 +76,11 @@ Everything is configured in [`config.toml`](config.toml):
 - `[[levels]]` – one entry per level with a `name` and a rank range (`from` / `to`, e.g. `"26k"` – `"16k"`; a random rank within the range is requested)
 
 > **Note:** `accept_invalid_certs = true` disables certificate verification for FTPS.
-> Set it to `false` as soon as the server has a valid certificate.
+> Keep it `false` (the default) whenever the server has a valid certificate.
+> With verification enabled, `BGC_FTP_HOST` must be a name that appears in the FTP
+> server's certificate. For the BGC hosting that is `web-14.vtxhosting.ch`; the web
+> domain names (`www.bernergoclub.ch`, `bernergoclub.ch`) fail with `hostname mismatch`,
+> because the FTP server uses a different certificate than the website.
 
 ### FTP retries
 

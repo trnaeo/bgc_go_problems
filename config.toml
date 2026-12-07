@@ -36,9 +36,10 @@ password_env = "BGC_FTP_PASSW"
 remote_dir = "/httpdocs/go-probleme"
 # "explicit_tls" (FTPS, AUTH TLS) oder "plain" (unverschlüsselt, nicht empfohlen)
 security = "explicit_tls"
-# Solange die Webseite kein gültiges Zertifikat hat: true.
-# SOBALD DAS ZERTIFIKAT AKTIV IST: auf false setzen bzw. Zeile entfernen,
-# sonst ist die Verbindung nicht gegen Man-in-the-Middle geschützt!
+# false = Zertifikat und Hostname des FTP-Servers werden geprüft (empfohlen).
+# true nur als Notlösung: sonst ist die Verbindung nicht gegen Man-in-the-Middle geschützt!
+# Der Host in BGC_FTP_HOST muss im Zertifikat stehen (hier: web-14.vtxhosting.ch;
+# www.bernergoclub.ch und bernergoclub.ch passen NICHT zum FTP-Zertifikat).
 accept_invalid_certs = false
 # Wiederholung bei vorübergehenden Fehlern (Verbindungsabbruch, Timeout, 4xx-Antworten).
 # Falsche Zugangsdaten, fehlendes FTPS usw. führen sofort zum Abbruch.
