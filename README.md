@@ -125,7 +125,7 @@ with `config.toml` and `secrets.env` (if present) to `bgcuser@raspberrypi2:/home
 Requirements: `cargo-zigbuild`, [Zig](https://ziglang.org/), the Rust target
 `aarch64-unknown-linux-gnu` (`rustup target add aarch64-unknown-linux-gnu`), `rsync` and SSH access to the Pi.
 
-## GitHub Actions (Disabled)
+## GitHub Actions
 
 [`.github/workflows/daily.yml`](.github/workflows/daily.yml) runs every day at 00:00 UTC
 (and on manual dispatch) as two jobs:
