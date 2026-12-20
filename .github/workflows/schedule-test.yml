@@ -1,0 +1,12 @@
+name: schedule-test
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+    - cron: "17,47 * * * *"
+      timezone: "Europe/Zurich"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "event=${{ github.event_name }} cron=${{ github.event.schedule }} utc=$(date -u +%FT%TZ)"
