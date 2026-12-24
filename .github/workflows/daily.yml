@@ -2,8 +2,6 @@ name: Tägliche Go-Probleme
 
 on:
   schedule:
-    # GitHub verwendet UTC: 00:00 UTC = 01:00 (Winter) bzw. 02:00 (Sommer) in der Schweiz.
-    # Für Mitternacht Sommerzeit z.B. '0 22 * * *' verwenden.
     - cron: "30 21 * * *"
       timezone: "Europe/Zurich"
   # Manueller Start über den Actions-Tab
@@ -20,7 +18,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: OpenSSL-Entwicklungsdateien
         run: sudo apt-get update && sudo apt-get install -y libssl-dev pkg-config
@@ -41,7 +39,7 @@ jobs:
       # Wird nur bei Erfolg erzeugt; der Upload-Job holt sich die Dateien von hier.
       # overwrite: ein "Re-run" dieses Jobs ersetzt das Artefakt.
       - name: Erzeugte Dateien als Artefakt sichern
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: problems
           path: problems/
@@ -51,7 +49,7 @@ jobs:
 
       # Das in diesem Job gebaute Binary wird im Upload-Job wiederverwendet (kein erneutes Kompilieren).
       - name: Binary als Artefakt sichern
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: binary
           path: target/release/go_problems
@@ -68,19 +66,19 @@ jobs:
     timeout-minutes: 90
     steps:
       # Nur die Konfiguration wird benötigt, das Binary kommt aus Job 1
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: config.toml
           sparse-checkout-cone-mode: false
 
       - name: Binary aus Job 1 laden
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: binary
           path: bin
 
       - name: Dateien aus Job 1 laden
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: problems
           path: problems
